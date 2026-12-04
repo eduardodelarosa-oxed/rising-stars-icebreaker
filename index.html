@@ -25,10 +25,6 @@ h1,h2,h3,p{margin:0}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 
-var as=(q.get('a')||'').trim(),wa=(q.get('w')||'').replace(/\D/g,''),em=(q.get('e')||'').trim();
-function fill(s,v){var e=document.querySelector(s);if(v){e.textContent=v;e.classList.remove('pend')}}
-fill('[data-as]',as);fill('[data-wa]',wa);fill('[data-em]',em);
-if(wa){var wb=document.getElementById('wab');wb.href='https://wa.me/'+(wa.length===10?'52'+wa:wa)+'?text='+encodeURIComponent('Hola, tengo una duda sobre la Welcome & Icebreaker Session de Rising Stars.');wb.style.display='inline-flex'}
 /* intro */
 #intro{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px 24px;background:radial-gradient(110% 70% at 50% 30%,#0E5A2D 0%,var(--gd) 55%,var(--gn) 100%);transition:opacity 1s ease,visibility 1s;overflow:hidden}
 #intro.gone{opacity:0;visibility:hidden}
@@ -297,7 +293,7 @@ footer small{display:block;margin-top:8px;font-size:13px;color:rgba(246,241,228,
 <section class="ps" id="pase">
   <svg class="pdm" viewBox="0 0 970 1157" fill="none" stroke="#DEAF40" stroke-width="2" aria-hidden="true"><path d="M934.8,862.08h-84.84v-213.43c0-17.04-14.58-31.53-31.53-31.53h-41.28c-9.66-116.46-84.85-220.71-196.48-259.53v-179.53c0-16.95-14.49-31.53-31.53-31.53h-33.9V32.53c0-16.95-14.58-31.53-31.53-31.53s-31.53,14.58-31.53,31.53v114h-33.99c-16.95,0-31.53,14.58-31.53,31.53v181.9c-111.55,41.28-189.19,143.16-196.48,259.53h-41.19c-17.04,0-31.53,14.58-31.53,31.53v213.43H32.53c-16.95,0-31.53,14.58-31.53,31.53v232.04h0v1.67h.09c.88,14.41,12.82,25.82,27.4,25.82h912.81c14.58,0,26.52-11.41,27.4-25.82h0v-1.67h0v-234.41C966.33,876.66,951.84,862.08,934.8,862.08Z"/><path d="M792.78,954.74h-58.06v-146.06c0-11.68-10.01-21.61-21.6-21.61h-28.19c-6.68-79.66-58.15-151.07-134.47-177.59v-122.78c0-11.69-9.93-21.61-21.61-21.61h-23.18v-77.99c0-11.68-10.02-21.61-21.61-21.61s-21.61,9.93-21.61,21.61v77.99h-23.18c-11.6,0-21.61,9.92-21.61,21.61v124.45c-76.32,28.19-129.46,97.93-134.47,177.59h-28.19c-11.59,0-21.52,9.92-21.52,21.61v146.06h-58.14c-11.59,0-21.61,9.92-21.61,21.51v158.8h0v1.14h.09c.62,9.84,8.79,17.65,18.8,17.65h624.55c10.01,0,18.18-7.81,18.8-17.65h0v-1.14h0v-160.46C814.39,964.66,804.37,954.74,792.78,954.74Z"/><path d="M675.97,1030.97h-36.1v-90.64c0-7.2-6.15-13.43-13.35-13.43h-17.57c-4.04-49.45-36.01-93.72-83.35-110.14v-76.24c0-7.2-6.23-13.35-13.43-13.35h-14.41v-48.48c0-7.2-6.15-13.35-13.35-13.35s-13.44,6.15-13.44,13.35v48.48h-14.4c-7.2,0-13.35,6.15-13.35,13.35v77.2c-47.43,17.57-80.36,60.78-83.44,110.23h-17.48c-7.29,0-13.43,6.15-13.43,13.35v90.64h-36.01c-7.21,0-13.44,6.23-13.44,13.44v98.45h0v.71h0c.44,6.14,5.44,10.97,11.68,10.97h387.59c6.24,0,11.24-4.83,11.59-10.97h0v-.71h0v-99.51C689.32,1037.12,683.17,1030.97,675.97,1030.97Z"/></svg>
   <div class="wrap">
-    <div class="head rv"><span class="kick">Estás invitado a</span><h2 class="bigt">Welcome &amp; Icebreaker <em>Session</em></h2><p class="sub">Sesión de bienvenida e integración en línea, para estudiantes y sus familias.</p></div>
+    <div class="head rv"><span class="kick">Estás invitado a</span><h2 class="bigt">Welcome &amp; Icebreaker <em>Session</em></h2><p class="sub">Sesión de bienvenida e integración en línea, para estudiantes.</p></div>
     <div class="info rv d1">
       <div class="it"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="6"/><path d="M6 20h36M16 6v8M32 6v8"/></svg><p class="lb2">Fecha</p><p class="v2">15 de diciembre</p></div>
       <div class="it"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 14v10l7 5"/></svg><p class="lb2">Hora</p><p class="v2 pend" data-time>Por confirmar</p></div>
@@ -319,12 +315,7 @@ footer small{display:block;margin-top:8px;font-size:13px;color:rgba(246,241,228,
       <div class="card rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg><h3>Bienvenida oficial</h3><p>Celebramos tu logro y te damos la bienvenida a la Class of 2027.</p></div>
       <div class="card rv d1"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="6"/><circle cx="32" cy="17" r="6"/><path d="M5 40c1-7 6-11 11-11s8 2 8 2 3-2 8-2 10 4 11 11"/></svg><h3>Icebreaker</h3><p>Conoce a quienes viajarán contigo, en una dinámica ligera y divertida.</p></div>
       <div class="card rv d2"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4c-7 0-12 5-12 12 0 9 12 26 12 26s12-17 12-26c0-7-5-12-12-12z"/><circle cx="24" cy="16" r="4"/></svg><h3>Rumbo a United Kingdom</h3><p>Te contamos lo que sigue en el camino hacia tu experiencia.</p></div>
-      <div class="card rv d3"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h32v22H22l-9 8v-8H8z"/><path d="M20 18a4 4 0 1 1 5 4c-1 .5-1 1.5-1 2.5M24 28v.5"/></svg><h3>Preguntas</h3><p>Un espacio para resolver las dudas de estudiantes y familias.</p></div>
-    </div>
-    <div class="par rv">
-      <span class="tag" data-tagp>Para mamá y papá</span>
-      <img src="/patch.webp" alt="">
-      <div><h3 data-ph></h3><p data-pp></p></div>
+      <div class="card rv d3"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h32v22H22l-9 8v-8H8z"/><path d="M20 18a4 4 0 1 1 5 4c-1 .5-1 1.5-1 2.5M24 28v.5"/></svg><h3>Preguntas</h3><p>Un espacio para resolver todas tus dudas.</p></div>
     </div>
   </div>
 </section>
@@ -332,8 +323,8 @@ footer small{display:block;margin-top:8px;font-size:13px;color:rgba(246,241,228,
 <section class="ase"><div class="wrap"><div class="asb rv">
   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h32v22H22l-9 8v-8H8z"/><path d="M17 21h14M17 26h9"/></svg>
   <h3>¿Tienes dudas?</h3>
-  <p>Contacta a tu asesor OXED, con gusto te acompaña en cada paso.</p>
-  <div class="asd"><div><span>Asesor</span><b class="pend" data-as>[nombre del asesor]</b></div><div><span>WhatsApp</span><b class="pend" data-wa>[teléfono]</b></div><div><span>Correo</span><b class="pend" data-em>[correo]</b></div></div>
+  <p>Escríbenos, con gusto te acompañamos en cada paso.</p>
+  <div class="asd"><div><span>Contacto</span><b class="pend" data-as>[nombre del asesor]</b></div><div><span>WhatsApp</span><b class="pend" data-wa>[teléfono]</b></div><div><span>Correo</span><b class="pend" data-em>[correo]</b></div></div>
   <a class="btn gold" id="wab" style="display:none" target="_blank" rel="noopener">Escríbele por WhatsApp</a>
 </div></div></section>
 
@@ -352,6 +343,7 @@ var SESION={
  1:{zoom:'https://ulima-edu-pe.zoom.us/j/85863851123',hora:'6:00 p.m. (CDMX)',utc:'20261216T000000Z'}, /* Grupo 1, primaria y secundaria: /primaria */
  2:{zoom:'https://ulima-edu-pe.zoom.us/j/83888783929',hora:'7:00 p.m. (CDMX)',utc:'20261216T010000Z'}  /* Grupo 2, prepa, universidad y higher education: /prepa */
 };
+var CONTACTO={nombre:'Miriana Galdos',whatsapp:'',correo:''}; /* WhatsApp con lada, solo números */
 /* ============================================================ */
 var q=new URLSearchParams(location.search),n=(q.get('n')||'').trim(),g=(q.get('g')==='2'||/prepa/i.test(location.pathname))?2:1,t=(q.get('h')||SESION[g].hora||'').trim(),z=(q.get('z')||SESION[g].zoom||'').trim();
 var G={1:{chip:'Grupo 1 · Primaria y secundaria',grp:'Primaria y secundaria',
@@ -362,11 +354,13 @@ var G={1:{chip:'Grupo 1 · Primaria y secundaria',grp:'Primaria y secundaria',
  tag:'Tus papás también',ph:'Comparte este inicio con tu <em>familia.</em>',pp:'Tus papás también están invitados. Conéctense juntos para conocer al grupo, lo que sigue y todo lo que viene rumbo a United Kingdom.'}}[g];
 document.querySelectorAll('[data-name]').forEach(function(e){if(n)e.textContent=n});
 if(n)document.title=n+' · Rising Stars 2027';
+var as=(q.get('a')||CONTACTO.nombre||'').trim(),wa=(q.get('w')||CONTACTO.whatsapp||'').replace(/\D/g,''),em=(q.get('e')||CONTACTO.correo||'').trim();
+function fill(s,v){var e=document.querySelector(s);if(v){e.textContent=v;e.classList.remove('pend')}}
+fill('[data-as]',as);fill('[data-wa]',wa);fill('[data-em]',em);
+[['[data-as]',as],['[data-wa]',wa],['[data-em]',em]].forEach(function(p){if(!p[1])document.querySelector(p[0]).parentNode.style.display='none'});
+if(wa){var wb=document.getElementById('wab');wb.href='https://wa.me/'+(wa.length===10?'52'+wa:wa)+'?text='+encodeURIComponent('Hola, tengo una duda sobre la Welcome & Icebreaker Session de Rising Stars.');wb.style.display='inline-flex'}
 
 document.querySelector('[data-lead]').textContent=G.lead;
-document.querySelector('[data-tagp]').textContent=G.tag;
-document.querySelector('[data-ph]').innerHTML=G.ph;
-document.querySelector('[data-pp]').textContent=G.pp;
 if(t){var te=document.querySelector('[data-time]');te.textContent=t;te.classList.remove('pend')}
 var zb=document.getElementById('zoom');
 if(z){zb.href=z;zb.target='_blank';zb.rel='noopener';zb.textContent='Únete por Zoom';zb.classList.remove('off');zb.removeAttribute('aria-disabled');document.getElementById('znote').textContent='Conéctate unos minutos antes, ¡te esperamos!'}
