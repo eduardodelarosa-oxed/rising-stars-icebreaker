@@ -415,7 +415,7 @@ function fly(){var r=fl.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(
 addEventListener('scroll',function(){requestAnimationFrame(fly)},{passive:true});addEventListener('resize',fly);fly();
 
 /* countdown to 15 dic 2026 */
-var T=new Date(2026,11,15,10,0,0),cd=document.querySelectorAll('#cd b');
+var T=SESION[g].utc?new Date(SESION[g].utc.replace(/(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z/,'$1-$2-$3T$4:$5:$6Z')):new Date(2026,11,15,10,0,0),cd=document.querySelectorAll('#cd b');
 function tick(){var d=Math.max(0,T-new Date()),D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60;cd[0].textContent=D;cd[1].textContent=('0'+H).slice(-2);cd[2].textContent=('0'+M).slice(-2)}
 tick();setInterval(tick,30000);
 
