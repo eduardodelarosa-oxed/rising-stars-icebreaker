@@ -343,7 +343,7 @@ var SESION={
  1:{zoom:'https://ulima-edu-pe.zoom.us/j/85863851123',hora:'6:00 p.m. (CDMX)',utc:'20261216T000000Z'}, /* Grupo 1, primaria y secundaria: /primaria */
  2:{zoom:'https://ulima-edu-pe.zoom.us/j/83888783929',hora:'7:00 p.m. (CDMX)',utc:'20261216T010000Z'}  /* Grupo 2, prepa, universidad y higher education: /prepa */
 };
-var CONTACTO={nombre:'Miriana Galdos',whatsapp:'',correo:''}; /* WhatsApp con lada, solo números */
+var CONTACTO={nombre:'Miriana Galdós Vidal',whatsapp:'51988847322',whatsappTexto:'+51 988 847 322',correo:'miriana@oxfordeducationlit.org'}; /* WhatsApp con lada, solo números */
 /* ============================================================ */
 var q=new URLSearchParams(location.search),n=(q.get('n')||'').trim(),g=(q.get('g')==='2'||/prepa/i.test(location.pathname))?2:1,t=(q.get('h')||SESION[g].hora||'').trim(),z=(q.get('z')||SESION[g].zoom||'').trim();
 var G={1:{chip:'Grupo 1 · Primaria y secundaria',grp:'Primaria y secundaria',
@@ -356,7 +356,7 @@ document.querySelectorAll('[data-name]').forEach(function(e){if(n)e.textContent=
 if(n)document.title=n+' · Rising Stars 2027';
 var as=(q.get('a')||CONTACTO.nombre||'').trim(),wa=(q.get('w')||CONTACTO.whatsapp||'').replace(/\D/g,''),em=(q.get('e')||CONTACTO.correo||'').trim();
 function fill(s,v){var e=document.querySelector(s);if(v){e.textContent=v;e.classList.remove('pend')}}
-fill('[data-as]',as);fill('[data-wa]',wa);fill('[data-em]',em);
+fill('[data-as]',as);fill('[data-wa]',(wa===CONTACTO.whatsapp&&CONTACTO.whatsappTexto)||wa);fill('[data-em]',em);
 [['[data-as]',as],['[data-wa]',wa],['[data-em]',em]].forEach(function(p){if(!p[1])document.querySelector(p[0]).parentNode.style.display='none'});
 if(wa){var wb=document.getElementById('wab');wb.href='https://wa.me/'+(wa.length===10?'52'+wa:wa)+'?text='+encodeURIComponent('Hola, tengo una duda sobre la Welcome & Icebreaker Session de Rising Stars.');wb.style.display='inline-flex'}
 
