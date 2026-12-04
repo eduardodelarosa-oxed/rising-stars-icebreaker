@@ -349,8 +349,8 @@ footer small{display:block;margin-top:8px;font-size:13px;color:rgba(246,241,228,
 (function(){
 /* ===== DATOS EDITABLES: liga de Zoom y hora de cada grupo ===== */
 var SESION={
- 1:{zoom:'',hora:''}, /* Grupo 1, primaria y secundaria: /primaria */
- 2:{zoom:'',hora:''}  /* Grupo 2, prepa, universidad y higher education: /prepa */
+ 1:{zoom:'https://ulima-edu-pe.zoom.us/j/85863851123',hora:'6:00 p.m. (CDMX)'}, /* Grupo 1, primaria y secundaria: /primaria */
+ 2:{zoom:'https://ulima-edu-pe.zoom.us/j/83888783929',hora:'7:00 p.m. (CDMX)'}  /* Grupo 2, prepa, universidad y higher education: /prepa */
 };
 /* ============================================================ */
 var q=new URLSearchParams(location.search),n=(q.get('n')||'').trim(),g=(q.get('g')==='2'||/prepa/i.test(location.pathname))?2:1,t=(q.get('h')||SESION[g].hora||'').trim(),z=(q.get('z')||SESION[g].zoom||'').trim();
