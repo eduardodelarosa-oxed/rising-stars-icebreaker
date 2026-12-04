@@ -308,7 +308,7 @@ footer small{display:block;margin-top:8px;font-size:13px;color:rgba(246,241,228,
       <a class="btn gold off" id="zoom" aria-disabled="true">Liga de Zoom, muy pronto</a>
       <button class="btn ghost" id="ics">Guardar la fecha</button>
     </div>
-    <p class="note rv d3">Te enviaremos la liga y el horario antes de la sesión.</p>
+    <p class="note rv d3" id="znote">Te enviaremos la liga y el horario antes de la sesión.</p>
   </div>
 </section>
 
@@ -349,8 +349,8 @@ footer small{display:block;margin-top:8px;font-size:13px;color:rgba(246,241,228,
 (function(){
 /* ===== DATOS EDITABLES: liga de Zoom y hora de cada grupo ===== */
 var SESION={
- 1:{zoom:'https://ulima-edu-pe.zoom.us/j/85863851123',hora:'6:00 p.m. (CDMX)'}, /* Grupo 1, primaria y secundaria: /primaria */
- 2:{zoom:'https://ulima-edu-pe.zoom.us/j/83888783929',hora:'7:00 p.m. (CDMX)'}  /* Grupo 2, prepa, universidad y higher education: /prepa */
+ 1:{zoom:'https://ulima-edu-pe.zoom.us/j/85863851123',hora:'6:00 p.m. (CDMX)',utc:'20261216T000000Z'}, /* Grupo 1, primaria y secundaria: /primaria */
+ 2:{zoom:'https://ulima-edu-pe.zoom.us/j/83888783929',hora:'7:00 p.m. (CDMX)',utc:'20261216T010000Z'}  /* Grupo 2, prepa, universidad y higher education: /prepa */
 };
 /* ============================================================ */
 var q=new URLSearchParams(location.search),n=(q.get('n')||'').trim(),g=(q.get('g')==='2'||/prepa/i.test(location.pathname))?2:1,t=(q.get('h')||SESION[g].hora||'').trim(),z=(q.get('z')||SESION[g].zoom||'').trim();
@@ -369,7 +369,7 @@ document.querySelector('[data-ph]').innerHTML=G.ph;
 document.querySelector('[data-pp]').textContent=G.pp;
 if(t){var te=document.querySelector('[data-time]');te.textContent=t;te.classList.remove('pend')}
 var zb=document.getElementById('zoom');
-if(z){zb.href=z;zb.target='_blank';zb.rel='noopener';zb.textContent='Únete por Zoom';zb.classList.remove('off');zb.removeAttribute('aria-disabled')}
+if(z){zb.href=z;zb.target='_blank';zb.rel='noopener';zb.textContent='Únete por Zoom';zb.classList.remove('off');zb.removeAttribute('aria-disabled');document.getElementById('znote').textContent='Conéctate unos minutos antes, ¡te esperamos!'}
 
 /* sound */
 var AC=null,muted=false,sb=document.getElementById('snd');
@@ -421,7 +421,7 @@ tick();setInterval(tick,30000);
 
 /* ics */
 document.getElementById('ics').addEventListener('click',function(){
- var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OXED//Rising Stars//ES','BEGIN:VEVENT','UID:rs2027-welcome-g'+g+'@oxed','DTSTAMP:20261126T120000Z','DTSTART;VALUE=DATE:20261215','DTEND;VALUE=DATE:20261216','SUMMARY:Rising Stars 2027 · Welcome & Icebreaker Session','DESCRIPTION:Sesión de bienvenida e integración por Zoom. La liga y el horario llegarán antes de la sesión.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OXED//Rising Stars//ES','BEGIN:VEVENT','UID:rs2027-welcome-g'+g+'@oxed','DTSTAMP:20261126T120000Z',].concat(z&&SESION[g].utc?['DTSTART:'+SESION[g].utc,'SUMMARY:Rising Stars 2027 · Welcome & Icebreaker Session','DESCRIPTION:Sesión de bienvenida e integración por Zoom, '+t+'. Únete aquí: '+z,'LOCATION:'+z,'URL:'+z]:['DTSTART;VALUE=DATE:20261215','DTEND;VALUE=DATE:20261216','SUMMARY:Rising Stars 2027 · Welcome & Icebreaker Session','DESCRIPTION:Sesión de bienvenida e integración por Zoom. La liga y el horario llegarán antes de la sesión.']).concat(['END:VEVENT','END:VCALENDAR']).join('\r\n');
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='rising-stars-welcome.ics';document.body.appendChild(a);a.click();a.remove()});
 })();
 </script>
